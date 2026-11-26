@@ -1,11 +1,14 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        UID: ${UID}
+        GID: ${GID}
     ports:
       - "8000:8000"
     volumes:
       - .:/app
-    user: "${UID}:${GID}"
     env_file: .env
     depends_on:
       db:
