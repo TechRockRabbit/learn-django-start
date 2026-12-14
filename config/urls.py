@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from apps.invistame import views as views_invistame
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views_invistame.pg_inicial, name='pg_inicial'),
+    path('contato/', views_invistame.contato, name='contato'),
+    path('minha_historia/', views_invistame.minha_historia, name='minha_historia')
 ]
